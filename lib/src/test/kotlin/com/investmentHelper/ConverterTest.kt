@@ -8,16 +8,16 @@ import org.junit.jupiter.api.assertThrows
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class ServiceTest {
+class ConverterTest {
     private val t212StatementPath = "/home/deltaena/Documents/FinanceFiles/test/trading212.csv"
-    val service = Service(t212StatementPath)
+    val converter = Converter(t212StatementPath)
 
     private val badT212StatementPath = "/home/deltaena/Documents/FinanceFiles/test/trading212Bad.csv"
-    val badService = Service(badT212StatementPath)
+    val badConverter = Converter(badT212StatementPath)
 
     @Test fun getStatementsTest() {
         println("testing statements size...")
-        assertEquals(service.getStatements().size, 322)
+        assertEquals(converter.getStatements().size, 322)
         println("check")
 
         println()
@@ -27,23 +27,23 @@ class ServiceTest {
         println()
         println("operations size")
 
-        assertEquals(service.getStatements().filterIsInstance<Operation>().size, 300)
+        assertEquals(converter.getStatements().filterIsInstance<Operation>().size, 300)
 
         println("movements size")
-        assertEquals(service.getStatements().filterIsInstance<Movement>().size, 12)
+        assertEquals(converter.getStatements().filterIsInstance<Movement>().size, 12)
 
         println("dividend size")
-        assertEquals(service.getStatements().filterIsInstance<Dividend>().size, 1)
+        assertEquals(converter.getStatements().filterIsInstance<Dividend>().size, 1)
 
         println("currency conversion size")
-        assertEquals(service.getStatements().filterIsInstance<CurrencyConversion>().size, 9)
+        assertEquals(converter.getStatements().filterIsInstance<CurrencyConversion>().size, 9)
 
         println()
         println("----------------------------------------------------------------")
 
         println("testing bad action")
         val exception = assertThrows<Exception>{
-            badService.getStatements()
+            badConverter.getStatements()
         }
 
         println(exception.message)

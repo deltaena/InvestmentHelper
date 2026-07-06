@@ -15,7 +15,7 @@ import com.investmentHelper.statements.Operation
 import com.investmentHelper.statements.Statement
 
 
-class Service(val statementPath: String) {
+class Converter(val statementPath: String) {
 
     fun getCompanies(): List<Company> {
         return getStatements()
